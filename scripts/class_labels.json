@@ -1,0 +1,10 @@
+import json
+
+print("Class indices:", train_data.class_indices)
+
+index_to_class = {int(v): k for k, v in train_data.class_indices.items()}
+
+with open("class_labels.json", "w", encoding="utf-8") as f:
+    json.dump(index_to_class, f, indent=4)
+
+print("✅ class_labels.json created successfully")
